@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cye83ndt2o2nb"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_bhunq"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" unique_id=1473164822]
+transform = Transform3D(0.15633671, 0, 0, 0, 0.15489614, 0, 0, 0, 1.7753884, 0, 0, 0)
+mesh = SubResource("BoxMesh_bhunq")

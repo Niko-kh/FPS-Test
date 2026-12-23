@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://bxnqb8is1jv3d"]
+
+[ext_resource type="Texture2D" uid="uid://cvtok6e4ebj47" path="res://icon.svg" id="1_1facm"]
+[ext_resource type="PackedScene" uid="uid://uft82iarnqkm" path="res://assets/scenes/player.tscn" id="1_b0t6r"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_b0t6r"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_1facm"]
+sky_material = SubResource("ProceduralSkyMaterial_b0t6r")
+
+[sub_resource type="Environment" id="Environment_gon0j"]
+background_mode = 2
+sky = SubResource("Sky_1facm")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="PrismMesh" id="PrismMesh_b0t6r"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_1facm"]
+data = PackedVector3Array(0, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0, 0.5, 0.5, 0, 0.5, -0.5, 0.5, -0.5, 0.5, 0, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0, 0.5, -0.5, 0, 0.5, 0.5, -0.5, -0.5, -0.5, 0, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gon0j"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_2ih00"]
+data = PackedVector3Array(-0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1facm"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gon0j"]
+albedo_texture = ExtResource("1_1facm")
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_gon0j"]
+data = PackedVector3Array(-0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
+
+[node name="TestCourse" type="Node3D" unique_id=427572041]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=880281572]
+environment = SubResource("Environment_gon0j")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WorldEnvironment" unique_id=1672233703]
+transform = Transform3D(-3.2674265e-07, 0, 7.4750004, 0, 7.4750013, 0, -7.4750004, 0, -3.2674265e-07, -10.063393, 1.6713634, -16.321585)
+mesh = SubResource("PrismMesh_b0t6r")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="WorldEnvironment/MeshInstance3D" unique_id=1495642266]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WorldEnvironment/MeshInstance3D/StaticBody3D" unique_id=410438408]
+shape = SubResource("ConcavePolygonShape3D_1facm")
+
+[node name="CSGBox3D2" type="MeshInstance3D" parent="WorldEnvironment" unique_id=1240008493]
+transform = Transform3D(-5.3672376, -1.9412606e-07, 2.418098e-07, -1.2144277e-07, 2.7195988, 1.9558444, -4.5323054e-07, 1.570161, -3.3876216, -8.363586, 0.10364056, -4.7012563)
+mesh = SubResource("BoxMesh_gon0j")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="WorldEnvironment/CSGBox3D2" unique_id=1658969528]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WorldEnvironment/CSGBox3D2/StaticBody3D" unique_id=1359723674]
+shape = SubResource("ConcavePolygonShape3D_2ih00")
+
+[node name="CSGBox3D3" type="MeshInstance3D" parent="WorldEnvironment" unique_id=1539830925]
+transform = Transform3D(-5.3672376, -1.9412605e-07, 2.418098e-07, -7.1054274e-15, 2.2205431, 2.7659817, -4.6921878e-07, 2.220543, -2.7659814, -8.363586, 0.10364056, -10.034201)
+mesh = SubResource("BoxMesh_gon0j")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="WorldEnvironment/CSGBox3D3" unique_id=1137875519]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WorldEnvironment/CSGBox3D3/StaticBody3D" unique_id=192005507]
+shape = SubResource("ConcavePolygonShape3D_2ih00")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1965688024]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 12.612934, 49.218304, 0)
+shadow_enabled = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=393783053]
+transform = Transform3D(50, 0, 0, 0, 1, 0, 0, 0, 50, 0, 0, 0)
+mesh = SubResource("BoxMesh_1facm")
+surface_material_override/0 = SubResource("StandardMaterial3D_gon0j")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" unique_id=537179674]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=2074301921]
+shape = SubResource("ConcavePolygonShape3D_gon0j")
+
+[node name="Player" parent="." unique_id=1741621662 instance=ExtResource("1_b0t6r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.23754525, 0.5, 0.6088295)

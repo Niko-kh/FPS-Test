@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://uft82iarnqkm"]
+
+[ext_resource type="Script" uid="uid://dn5hl11gokttv" path="res://assets/scripts/player.gd" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://bw522bi8m0qf" path="res://assets/scripts/camera.gd" id="2_14505"]
+[ext_resource type="PackedScene" uid="uid://bs8qsi3gqofk2" path="res://assets/weapons/scenes/arms_rig_tao.tscn" id="2_s027a"]
+[ext_resource type="Texture2D" uid="uid://cp34bax66bhwm" path="res://assets/textures/crosshairPLC.png" id="4_4wcc8"]
+[ext_resource type="Script" uid="uid://bry3fbcl1simq" path="res://assets/scripts/crosshair.gd" id="4_8sknh"]
+[ext_resource type="Script" uid="uid://bkenrwxahltih" path="res://assets/weapons/scripts/weapon_controller.gd" id="6_0gfpk"]
+[ext_resource type="Script" uid="uid://c448ar4kyrmgb" path="res://assets/weapons/scripts/weapon_base.gd" id="7_0hrit"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_4flbx"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_sh265"]
+height = 2.5029297
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4flbx"]
+height = 1.0854492
+
+[sub_resource type="Resource" id="Resource_o5c66"]
+script = ExtResource("7_0hrit")
+weapon_name = "test pistor"
+type = "pistol"
+damage = 1.0
+ammo_magazine = 5
+ammo_reserve = 20
+zoom_amount = 20.0
+weapon_model = ExtResource("2_s027a")
+
+[node name="Player" type="CharacterBody3D" unique_id=1741621662]
+script = ExtResource("1_4flbx")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1112991912]
+transform = Transform3D(1, 0, 0, 0, 1.2, 0, 0, 0, 1, 0, 1.2, 0)
+visible = false
+mesh = SubResource("CapsuleMesh_4flbx")
+
+[node name="StandingShape" type="CollisionShape3D" parent="." unique_id=864626608]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+shape = SubResource("CapsuleShape3D_sh265")
+
+[node name="Head" type="Node3D" parent="." unique_id=252591027]
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=1161062692]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+script = ExtResource("2_14505")
+
+[node name="PickUpRay" type="RayCast3D" parent="Head/Camera3D" unique_id=905755738]
+transform = Transform3D(1, 0, 0, 0, -8.742278e-08, -0.99999994, 0, 2, -4.3711385e-08, 0, -0.022995591, 0)
+
+[node name="BulletRay" type="RayCast3D" parent="Head/Camera3D" unique_id=1367350964]
+transform = Transform3D(1, 0, 0, 0, -1.3113416e-07, -1, 0, 3, -4.371139e-08, 0, 0, 0)
+
+[node name="WeaponHolder" type="Node3D" parent="Head/Camera3D" unique_id=1642938408]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.4)
+
+[node name="arms_rig_TAO" parent="Head/Camera3D/WeaponHolder" unique_id=701672140 instance=ExtResource("2_s027a")]
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 0.055, -1.779, 0.345)
+visible = false
+
+[node name="CrouchingShape" type="CollisionShape3D" parent="." unique_id=576852538]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5480914, 0)
+shape = SubResource("CapsuleShape3D_4flbx")
+
+[node name="CheckCeiling" type="RayCast3D" parent="." unique_id=371025312]
+transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, 0, 1.2012838, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1244393035]
+
+[node name="UserInterface" type="Control" parent="." unique_id=284645541]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="CrosshairPLC" type="CenterContainer" parent="UserInterface" unique_id=6339827]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_8sknh")
+
+[node name="Sprite2D" type="Sprite2D" parent="UserInterface/CrosshairPLC" unique_id=165552108]
+scale = Vector2(0.07, 0.07)
+texture = ExtResource("4_4wcc8")
+
+[node name="Components" type="Node" parent="." unique_id=2026917622]
+
+[node name="WeaponController" type="Node" parent="Components" unique_id=1322772315 node_paths=PackedStringArray("weapon_model_parent")]
+script = ExtResource("6_0gfpk")
+current_weapon = SubResource("Resource_o5c66")
+weapon_model_parent = NodePath("../../Head/Camera3D/WeaponHolder")
